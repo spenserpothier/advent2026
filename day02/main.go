@@ -32,7 +32,6 @@ func traverse(program string) int {
 	lastWaypoint := "r"
 	totalString := fmt.Sprint(strings.Repeat(pattern, len(program)+1))
 	for _, v := range program {
-		//fmt.Println(totalString)
 		pos := strings.Index(totalString, string(v))
 		if string(v) == lastWaypoint {
 			totalDistance += len(pattern)
@@ -40,11 +39,8 @@ func traverse(program string) int {
 			totalDistance += pos
 		}
 		lastWaypoint = string(v)
-		//fmt.Println(pos)
 		totalString = totalString[pos:]
-		//fmt.Println(totalString)
 	}
-	//fmt.Println(totalDistance)
 	return totalDistance
 }
 
