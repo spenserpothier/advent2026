@@ -24,7 +24,7 @@ func main() {
 	} else {
 		input = testInput
 	}
-	fmt.Println(traverse(input))
+	fmt.Println(traverse(rearrange(input)))
 }
 
 func traverse(program string) int {
@@ -46,4 +46,19 @@ func traverse(program string) int {
 	}
 	//fmt.Println(totalDistance)
 	return totalDistance
+}
+
+func rearrange(program string) string {
+	counter := make(map[string]int)
+	for _, v := range program {
+		counter[string(v)]++
+	}
+	return fmt.Sprint(
+		strings.Repeat("r", counter["r"]),
+		strings.Repeat("v", counter["v"]),
+		strings.Repeat("b", counter["b"]),
+		strings.Repeat("g", counter["g"]),
+		strings.Repeat("y", counter["y"]),
+		strings.Repeat("o", counter["o"]),
+	)
 }
